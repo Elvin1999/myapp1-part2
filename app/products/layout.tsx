@@ -22,7 +22,7 @@ export default function ProductsLayout({ children }: { children: ReactNode }) {
             </Link>
           ))}
         </div>
-        <LayoutCounter />
+        {/* <LayoutCounter /> */}
       </aside>
 
       <section className="min-w-0">{children}</section>

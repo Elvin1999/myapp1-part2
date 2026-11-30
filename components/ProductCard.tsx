@@ -1,25 +1,36 @@
 import { Product } from "@/lib/products";
 import LikeButton from "./LikeButton";
+import Link from "next/link";
 
-interface ProductCardProps {
+interface Props {
   product: Product;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product }: Props) {
   return (
-    <article className="rounded-2xl border border-slate-700 bg-slate-800 p-5">
-      <div className="mb-5 flex-h-36 items-center just-center rounded-xl bg-slate-700 text-6xl">
-        {product.icon}
-      </div>
+    <article className="rounded-2xl bg-slate-800 p-5">
+      <Link href={`/products/${product.id}`}>
+        <div
+          className="flex h-36 items-center justify-center
+        rounded-xl bg-slate-700 text-6xl"
+        >
+          {product.icon}
+        </div>
+      </Link>
 
-      <span className="text-sm text-blue-400">{product.category}</span>
+      <p className="mt-4 text-sm text-blue-400">{product.category}</p>
 
-      <h2 className="mt-2 text-xl font-semibold">{product.name}</h2>
+      <h2 className="mt-2 text-xl font-bold">{product.name}</h2>
 
-      <div className="mt-5 flex items-center justify-between">
-        <strong className="text-xl">${product.price}</strong>
+      <p className="mt-3 text-2xl font-bold">${product.price}</p>
 
-        <LikeButton />
+      <div className="mt-5 flex flex-wrap gap-3">
+        <Link
+          href={`/products/${product.id}`}
+          className="rounded-lg bg-blue-600 px-4 py-2"
+        >
+          View Details
+        </Link>
       </div>
     </article>
   );
