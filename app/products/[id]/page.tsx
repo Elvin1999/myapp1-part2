@@ -1,5 +1,7 @@
 import BackButton from "@/components/BackButton";
 import LikeButton from "@/components/LikeButton";
+import ProductReviews from "@/components/ProductReviews";
+import Badge from "@/components/ui/Badge";
 import { getProductById } from "@/lib/products";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,6 +45,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
         </div>
 
         <div>
+          <Badge variant="danger">Out of Stock</Badge>
+          <Badge variant="success">High rated</Badge>
           <p className="text-blue-400">{product.category}</p>
 
           <h1 className="mt-3 text-4xl font-bold">{product.name}</h1>
@@ -54,7 +58,8 @@ export default async function ProductDetailPage({ params }: PageProps) {
           <LikeButton />
         </div>
       </div>
+
+      <ProductReviews key={product.id} />
     </section>
   );
 }
-
