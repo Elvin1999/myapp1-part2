@@ -1,10 +1,15 @@
 import LayoutCounter from "@/components/LayoutCounter";
+import { getCategories } from "@/lib/api/products";
 import Link from "next/link";
 import { ReactNode } from "react";
 
-const categories = ["Laptop", "Smartphone", "Audio", "Accessories"];
+export default async function ProductsLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const categories = await getCategories();
 
-export default function ProductsLayout({ children }: { children: ReactNode }) {
   return (
     <div className="grid gap-6 md:grid-cols-[220px_1fr]">
       <aside className="rounded-xl bg-slate-800 p-5">
@@ -17,6 +22,7 @@ export default function ProductsLayout({ children }: { children: ReactNode }) {
             <Link
               key={category}
               href={{ pathname: "/products", query: { category } }}
+              className="capitalize hover:text-blue-400"
             >
               {category}
             </Link>
