@@ -8,6 +8,7 @@ const links = [
   { title: "Tasks", href: "/tasks" },
   { title: "About", href: "/about" },
   { title: "Contact", href: "/contact" },
+  { title: "Live Products", href: "/live-products" },
 ];
 
 export default function Navbar() {
